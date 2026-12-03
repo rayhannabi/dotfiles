@@ -22,6 +22,7 @@ export def is-nice [] {
         "xterm-256color"
         "tmux-256color"
         "screen-256color"
+        "xterm-rex"
     ]
 
     (

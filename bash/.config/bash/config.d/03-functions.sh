@@ -9,7 +9,7 @@ function mkcd() {
 function niceterm() {
     # Check if the terminal supports nice features
     local term_programs=(ghostty kitty iTerm.app vscode Apple_Terminal)
-    local term_names=(xterm-ghostty xterm-kitty alacritty terminator konsole hyper wezterm xterm-256color)
+    local term_names=(xterm-ghostty xterm-kitty alacritty terminator konsole hyper wezterm xterm-256color xterm-rex)
 
     if [[ " ${term_programs[*]} " == *" $TERM_PROGRAM "* ]] || [[ " ${term_names[*]} " == *" $TERM "* ]]; then
         return 0

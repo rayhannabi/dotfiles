@@ -22,5 +22,6 @@ term_is_nice() {
     "$TERM" == "terminator" ||
     "$TERM" == "konsole" ||
     "$TERM" == "hyper" ||
-    "$TERM" == "wezterm" ]]
+    "$TERM" == "wezterm" ||
+    "$TERM" == "xterm-rex" ]]
 }
