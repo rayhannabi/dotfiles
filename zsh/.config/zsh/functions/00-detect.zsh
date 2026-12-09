@@ -16,6 +16,7 @@ term_is_nice() {
     "$TERM_PROGRAM" == "iTerm.app" ||
     "$TERM_PROGRAM" == "vscode" ||
     "$TERM_PROGRAM" == "Apple_Terminal" ||
+    "$TERM_PROGRAM" == "rex" ||
     "$TERM" == "xterm-kitty" ||
     "$TERM" == "xterm-ghostty" ||
     "$TERM" == "alacritty" ||

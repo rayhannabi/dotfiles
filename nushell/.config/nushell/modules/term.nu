@@ -7,6 +7,7 @@ export def is-nice [] {
         "iTerm.app"
         "vscode"
         "Apple_Terminal"
+        "rex"
     ]
 
     let term_names = [
