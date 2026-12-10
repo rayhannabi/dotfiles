@@ -2,8 +2,6 @@ config-file = keybindings
 config-file = ?config.local.ghostty
 
 cursor-style = bar
-custom-shader = ~/.config/ghostty/shaders/cursor-sweep.glsl
-custom-shader-animation = true
 
 theme = TokyoNight
 
