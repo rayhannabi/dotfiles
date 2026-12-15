@@ -3,20 +3,12 @@
 # FZF
 #
 
-FZF_COLORS="bg:-1,\
-bg+:-1,\
-fg:white,\
-fg+:yellow,\
-border:gray,\
-spinner:magenta,\
-hl:yellow,\
-header:blue,\
-info:green,\
-pointer:yellow,\
-marker:green,\
-prompt:blue,\
-hl+:red,\
-gutter:-1"
+# Yara theme: one name:value entry per line, joined into a --color value.
+FZF_THEME="${XDG_CONFIG_HOME:-$HOME/.config}/fzf/yara-dark"
+FZF_COLORS=""
+if [[ -r $FZF_THEME ]]; then
+  FZF_COLORS="${(j:,:)${(f)"$(<$FZF_THEME)"}}"
+fi
 
 if term_is_nice; then
   export FZF_DEFAULT_OPTS="

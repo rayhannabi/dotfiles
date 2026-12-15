@@ -12,7 +12,12 @@ fi
 
 preview="$XDG_CONFIG_HOME/bash/scripts/preview.sh"
 
-fzf_colors="bg:-1,bg+:-1,fg:white,fg+:yellow,border:gray,spinner:magenta,hl:yellow,header:blue,info:green,pointer:yellow,marker:green,prompt:blue,hl+:red"
+# Yara theme: one name:value entry per line, joined into a --color value.
+fzf_theme="${XDG_CONFIG_HOME:-$HOME/.config}/fzf/yara-dark"
+fzf_colors=""
+if [ -r "$fzf_theme" ]; then
+    fzf_colors="$(paste -sd, "$fzf_theme")"
+fi
 
 export FZF_DEFAULT_OPTS="--style full
 --layout reverse

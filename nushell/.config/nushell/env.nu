@@ -27,7 +27,7 @@ load-env {
     PAGER: less
     LESS: "-R --mouse", 
     MANPAGER: "nvim +Man!"
-    BAT_THEME: "OneHalfDark"
+    BAT_THEME: "yara-dark"
 }
 
 # GPG

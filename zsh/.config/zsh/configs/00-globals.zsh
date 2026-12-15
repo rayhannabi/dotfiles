@@ -51,4 +51,4 @@ export GOPATH="$HOME/.local/go"
 export PATH="$PATH:$GOPATH/bin"
 
 ## bat
-export BAT_THEME=OneHalfDark
+export BAT_THEME=yara-dark

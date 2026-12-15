@@ -19,19 +19,12 @@ switch (uname)
         set preview '/usr/share/fzf/fzf-preview.sh'
 end
 
-set -l fzf_colors "bg:-1,
-bg+:-1,
-fg:white,
-fg+:yellow,
-border:gray,
-spinner:magenta,
-hl:yellow,
-header:blue,
-info:green,
-pointer:yellow,
-marker:green,
-prompt:blue,
-hl+:red"
+# Yara theme: one name:value entry per line, joined into a --color value.
+set -l fzf_theme $HOME/.config/fzf/yara-dark
+set -l fzf_colors ""
+if test -r $fzf_theme
+    set fzf_colors (string join , < $fzf_theme)
+end
 
 set -gx FZF_DEFAULT_OPTS "--style full
 --layout reverse

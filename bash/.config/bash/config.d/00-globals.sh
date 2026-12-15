@@ -21,7 +21,7 @@ export OS_KERNEL="$(uname -s)"
 export OS_ARCH="$(uname -m)"
 
 # Bat
-export BAT_THEME=OneHalfDark
+export BAT_THEME=yara-dark
 
 function _export_android_paths() {
     export ANDROID_HOME="$HOME/Android/Sdk"

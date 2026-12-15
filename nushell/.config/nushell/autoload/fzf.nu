@@ -10,23 +10,13 @@ let opts = if (term is-nice) {
 
 let preview = $nu.default-config-dir | path join scripts fzf-preview.nu
 
-let fzf_colors = {
-    bg: -1
-    bg+: -1
-    fg: white
-    fg+: yellow
-    border: gray
-    spinner: magenta
-    hl: yellow
-    header: blue
-    info: green
-    pointer: yellow
-    marker: green
-    prompt: blue
-    hl+: red
+# Yara theme: one name:value entry per line, joined into a --color value.
+let fzf_theme = $env.HOME | path join .config fzf yara-dark
+let fzf_colors = if ($fzf_theme | path exists) {
+    open --raw $fzf_theme | lines | str join ","
+} else {
+    ""
 }
-| items {|key, value| $"($key):($value)" }
-| str join ","
 
 let fzf_interface_opts = {
     style: full

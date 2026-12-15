@@ -41,7 +41,7 @@ set -gx CARGO_HOME $XDG_CONFIG_HOME/cargo
 set -gx PATH $PATH "$CARGO_HOME/bin"
 
 # bat
-set -gx BAT_THEME OneHalfDark
+set -gx BAT_THEME yara-dark
 
 function fish_greeting
 end
