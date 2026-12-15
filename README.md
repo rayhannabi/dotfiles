@@ -38,7 +38,8 @@ This creates a symlink in the `~/.config/nvim/` directory.
 
 ## Themes
 
-- [TokyoNight](https://github.com/folke/tokyonight.nvim) with _Night_ variant.
+- Yara, dark variant: Neovim, Nushell, LazyGit, FZF and bat.
+- [TokyoNight](https://github.com/folke/tokyonight.nvim) with _Night_ variant: Ghostty and Kitty.
 
 ## Fonts
 
