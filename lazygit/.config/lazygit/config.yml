@@ -16,29 +16,62 @@ gui:
       - "⣷"
     rate: 80
   nerdFontsVersion: "3"
-  # Tokyonight-Night
-  theme:
+
+  lightTheme:
     activeBorderColor:
-      - "#ff9e64"
+      - "#0969DA"
       - "bold"
     inactiveBorderColor:
-      - "#27a1b9"
+      - "#B9BBBD"
     searchingActiveBorderColor:
-      - "#ff9e64"
+      - "#9D5C00"
       - "bold"
     optionsTextColor:
-      - "#7aa2f7"
+      - "#0969DA"
+    selectedLineFgColor:
+      - "bold"
     selectedLineBgColor:
-      - "#283457"
+      - "#CFD1D2"
+    inactiveViewSelectedLineBgColor:
+      - "#E5E6E8"
     cherryPickedCommitFgColor:
-      - "#7aa2f7"
+      - "#FBFCFD"
     cherryPickedCommitBgColor:
-      - "#bb9af7"
+      - "#1B7C83"
     markedBaseCommitFgColor:
-      - "#7aa2f7"
+      - "#FBFCFD"
     markedBaseCommitBgColor:
-      - "#e0af68"
+      - "#9D5C00"
     unstagedChangesColor:
-      - "#db4b4b"
+      - "#CF222E"
     defaultFgColor:
-      - "#c0caf5"
+      - "#1F2328"
+  darkTheme:
+    activeBorderColor:
+      - "#58A6FF"
+      - "bold"
+    inactiveBorderColor:
+      - "#4E5359"
+    searchingActiveBorderColor:
+      - "#D29922"
+      - "bold"
+    optionsTextColor:
+      - "#58A6FF"
+    selectedLineFgColor:
+      - "bold"
+    selectedLineBgColor:
+      - "#383D43"
+    inactiveViewSelectedLineBgColor:
+      - "#23272D"
+    cherryPickedCommitFgColor:
+      - "#0D1117"
+    cherryPickedCommitBgColor:
+      - "#39C5CF"
+    markedBaseCommitFgColor:
+      - "#0D1117"
+    markedBaseCommitBgColor:
+      - "#D29922"
+    unstagedChangesColor:
+      - "#FF7B72"
+    defaultFgColor:
+      - "#E6EDF3"
