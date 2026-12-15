@@ -22,5 +22,5 @@ use modules/term.nu
 path add ($env.HOME | path join .local/bin)
 
 # Theme
-use themes/tokyo-night.nu
-tokyo-night set color_config
+use themes/yara-dark.nu
+yara-dark set color_config
