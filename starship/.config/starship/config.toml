@@ -87,24 +87,24 @@ style = "yellow"
 
 [time]
 disabled = false
-format = "[  $time ]($style)"
-style = "bold fg:white bg:bright-black"
+format = "[ $time]($style)"
+style = "bold white"
 
 [shell]
 bash_indicator = ""
 cmd_indicator = ""
 disabled = false
 fish_indicator = "󰈺"
-format = "[ $indicator ]($style)"
+format = " [$indicator]($style)"
 nu_indicator = ""
 powershell_indicator = ""
-style = "fg:green bg:black"
+style = "green"
 zsh_indicator = "zsh"
 
 [shlvl]
 disabled = false
-format = '[+$shlvl ]($style)'
-style = "fg:green bg:black"
+format = ' [+$shlvl]($style)'
+style = "green"
 
 [character]
 error_symbol = "[❯](bold red)"
