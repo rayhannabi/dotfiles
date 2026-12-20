@@ -99,7 +99,7 @@ format = " [$indicator]($style)"
 nu_indicator = ""
 powershell_indicator = ""
 style = "green"
-zsh_indicator = "zsh"
+zsh_indicator = "%_"
 
 [shlvl]
 disabled = false
