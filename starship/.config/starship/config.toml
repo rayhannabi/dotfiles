@@ -12,7 +12,7 @@ $directory\
 $git_branch\
 $git_commit\
 ${custom.giturl}\
-$git_status\
+${custom.git_status}\
 ( [•](bright-black)$all)\
 $line_break\
 $character
@@ -126,7 +126,10 @@ format = ' [\($hash$tag\)](bold green)'
 tag_disabled = false
 tag_symbol = "  "
 
+# Replaced by custom.git_status below; kept so it can be switched back.
+# Disabled so $all doesn't add it back into the prompt.
 [git_status]
+disabled = true
 ahead = '[↑$count](192)'
 behind = '[↓$count](192)'
 conflicted = '[=$count](220)'
@@ -138,6 +141,43 @@ renamed = "[»$count](105)"
 staged = "[+$count](34)"
 stashed = '[\$$count](37)'
 untracked = '[?$count](45)'
+
+# Same counts and colors as git_status above, but via `git status`, which can
+# use core.untrackedCache (starship's built-in reader can't).
+[custom.git_status]
+command = '''
+git --no-optional-locks status --porcelain=2 --branch --show-stash --ignore-submodules=dirty 2>/dev/null | awk '
+function seg(color, text) { out = out "\033[" color "m" text }
+/^# branch\.ab / { ahead = substr($3, 2) + 0; behind = substr($4, 2) + 0; next }
+/^# stash /      { stashed = $3; next }
+/^u /            { conflicted++; next }
+/^\? /           { untracked++; next }
+/^[12] / {
+  x = substr($2, 1, 1); y = substr($2, 2, 1)
+  if (x == "R") renamed++
+  if (x == "D" || y == "D") deleted++
+  if (y == "M") modified++
+  if (x ~ /[MAT]/) staged++
+}
+END {
+  if (conflicted) seg("38;5;220", "=" conflicted)
+  if (stashed)    seg("38;5;37",  "$" stashed)
+  if (deleted)    seg("31",       "×" deleted)
+  if (renamed)    seg("38;5;105", "»" renamed)
+  if (modified)   seg("38;5;172", "!" modified)
+  if (staged)     seg("38;5;34",  "+" staged)
+  if (untracked)  seg("38;5;45",  "?" untracked)
+  if (ahead && behind) seg("38;5;208", " ↕↑" ahead "↓" behind)
+  else if (ahead)      seg("38;5;192", "↑" ahead)
+  else if (behind)     seg("38;5;192", "↓" behind)
+  if (out != "") print out "\033[0m"
+}'
+'''
+description = "Git status counts via porcelain v2"
+format = "( $output)"
+require_repo = true
+shell = ["/bin/bash", "--noprofile", "--norc"]
+when = true
 
 # Languages
 
@@ -272,7 +312,10 @@ format = " [$symbol( $version)]($style)"
 style = "blue"
 symbol = "󰟔"
 
+# Replaced by custom.ruby below (the rbenv shim makes `ruby -v` slow); kept so
+# it can be switched back. Disabled so $all doesn't add it back into the prompt.
 [ruby]
+disabled = true
 format = " [$symbol( $version)]($style)"
 style = "red"
 symbol = ""
@@ -305,10 +348,7 @@ symbol = ""
 # Custom
 [custom.giturl]
 command = '''
-remote_url=$(git remote -v | awk '{print $2}')
-if [ -z "$remote_url" ]; then
-  exit 1
-fi
+remote_url=$(git ls-remote --get-url 2>/dev/null) || exit 1
 case "$remote_url" in
   *github*) 
     symbol="" ;;
@@ -336,27 +376,62 @@ echo -e $symbol
 description = "Display symbol for remote git url"
 format = "( $output)"
 require_repo = true
-shell = ["bash", "--noprofile", "--norc"]
+shell = ["/bin/bash", "--noprofile", "--norc"]
 when = true
+
+# Ruby version without the rbenv shim: with rbenv, read the version from the same
+# files `rbenv version-name` uses; otherwise use $RUBY_VERSION (chruby, rvm) or
+# run the real `ruby -v`. Prints nothing when there's no ruby at all.
+[custom.ruby]
+command = '''
+root=${RBENV_ROOT:-$HOME/.rbenv}
+if [[ -n $RBENV_VERSION || -d $root ]]; then
+  v=$RBENV_VERSION
+  d=$PWD
+  while [[ -z $v && -n $d ]]; do
+    [[ -f $d/.ruby-version ]] && read -r v _ < "$d/.ruby-version"
+    d=${d%/*}
+  done
+  [[ -z $v && -f $root/version ]] && read -r v _ < "$root/version"
+  v=${v#ruby-}
+  if [[ -n $v && $v != system ]]; then
+    echo "v$v"
+    exit
+  fi
+  # rbenv selects the system ruby: skip the shims to find it.
+  PATH=$(tr ':' '\n' <<< "$PATH" | grep -vx "$root/shims" | paste -sd: -)
+elif [[ -n $RUBY_VERSION ]]; then
+  echo "v${RUBY_VERSION#ruby-}"
+  exit
+fi
+command -v ruby > /dev/null || exit 0
+read -r _ v _ < <(ruby -v 2> /dev/null)
+[[ -n $v ]] && echo "v${v%%p*}"
+'''
+description = "Ruby version, without the rbenv shim"
+detect_extensions = ["rb"]
+detect_files = ["Gemfile", ".ruby-version"]
+format = " [$symbol( $output)]($style)"
+shell = ["/bin/bash", "--noprofile", "--norc"]
+style = "red"
+symbol = "\ue791"
 
 [custom.xcode]
 command = '''
-xcodebuild -version | awk '/Xcode/{ver=$2} /Build/{build=$3} END{print ver "(" build ")"}'
+plist="$(xcode-select -p)/../version.plist"
+printf '%s(%s)\n' $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :ProductBuildVersion' "$plist")
 '''
 description = "Displays Xcode version"
 detect_files = ["Package.swift"]
 format = " [$symbol]($style)( $output)"
 os = "macos"
-shell = ["bash", "--noprofile", "--norc"]
+shell = ["/bin/bash", "--noprofile", "--norc"]
 style = "33"
 symbol = ""
 when = '''
-results=$(find . -maxdepth 1 -type d \
-  \( -name "*.xcworkspace" \
-  -o -name "*.xcodeproj" \
-  -o -name "*.playground" \) \
-)
-echo $results | grep .
+shopt -s nullglob
+set -- *.xcworkspace *.xcodeproj *.playground
+(( $# ))
 '''
 
 # Disabled
