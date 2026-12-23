@@ -17,7 +17,12 @@ function notify -d "Send a desktop notification"
 
     if test (uname) = Darwin
         # macOS notification
-        osascript -e "display notification \"$message\" with title \"$title\" sound name \"Submarine\""
+        # Passed as arguments so quotes in the message can't break the script
+        osascript \
+            -e 'on run argv' \
+            -e 'display notification (item 1 of argv) with title (item 2 of argv) sound name "Submarine"' \
+            -e 'end run' \
+            "$message" "$title"
     else if test (uname) = Linux
         # Linux notification
         notify-send "$title" "$message"
