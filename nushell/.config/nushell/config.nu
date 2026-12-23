@@ -18,6 +18,7 @@ use modules/setup *
 use modules/utils *
 use modules/lsip
 use modules/term.nu
+use modules/gpg.nu *
 
 path add ($env.HOME | path join .local/bin)
 
